@@ -51,7 +51,7 @@ interface Financial {
   remark?: string;
 }
 
-// --- Initial Data ---
+// Initial Data
 const initialTransactions: Transaction[] = [
   { id: "1", date: "2026-04-15", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 15 },
   { id: "2", date: "2026-04-18", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
@@ -60,6 +60,22 @@ const initialTransactions: Transaction[] = [
   { id: "5", date: "2026-04-19", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
   { id: "6", date: "2026-04-19", productName: "T-Shirt", pageName: "Entasi", amount: 5 },
   { id: "7", date: "2026-04-19", productName: "90X Whiting Cream", pageName: "Tanizz Shop", amount: 5 },
+  { id: "8", date: "2026-04-20", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "9", date: "2026-04-21", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "10", date: "2026-04-22", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "11", date: "2026-04-23", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "12", date: "2026-04-24", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "13", date: "2026-04-25", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "14", date: "2026-04-26", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "15", date: "2026-04-27", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "16", date: "2026-04-28", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "17", date: "2026-04-28", productName: "Youbuy Whiting Cream new post", pageName: "Tanizz Shop", amount: 5 },
+  { id: "18", date: "2026-04-28", productName: "Glow Herbal Cream", pageName: "Tanizz Shop", amount: 5 },
+  { id: "19", date: "2026-04-29", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 10 },
+  { id: "20", date: "2026-04-29", productName: "Youbuy Whiting Cream new post", pageName: "Tanizz Shop", amount: 5 },
+  { id: "21", date: "2026-04-29", productName: "Glow Herbal Cream", pageName: "Tanizz Shop", amount: 5 },
+  { id: "22", date: "2026-04-30", productName: "Glow Herbal Cream", pageName: "Tanizz Shop", amount: 5 },
+  { id: "23", date: "2026-04-30", productName: "Youbuy Whiting Cream new post", pageName: "Tanizz Shop", amount: 2 },
   { id: "24", date: "2026-04-30", productName: "Youbuy Whiting Cream", pageName: "Tanizz Shop", amount: 12 },
 ];
 
