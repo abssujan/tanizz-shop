@@ -1,0 +1,368 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Hind Siliguri', sans-serif; background: #fdf6ee; }
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+.page { max-width: 420px; margin: 0 auto; font-family: 'Hind Siliguri', sans-serif; background: #fdf6ee; }
+
+.topbar { background: white; border-bottom: 2px solid #fbbf24; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-weight: 700; font-size: 15px; color: #c2410c; letter-spacing: 2px; }
+.callbtn { background: #16a34a; color: white; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+.hero { background: linear-gradient(135deg, #fff7ed, #fef3c7); padding: 24px 16px; text-align: center; }
+.hero-tag { display: inline-block; background: linear-gradient(90deg, #f59e0b, #f97316); color: white; font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; }
+.hero h1 { font-size: 28px; font-weight: 700; color: #c2410c; line-height: 1.2; margin-bottom: 4px; }
+.hero-sub { color: #15803d; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.hero-brand { font-size: 18px; font-weight: 700; color: #9a3412; margin-bottom: 16px; }
+
+.product-img { width: 200px; height: 160px; margin: 0 auto 16px; background: linear-gradient(135deg, #fed7aa, #fde68a); border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 4px solid white; box-shadow: 0 12px 32px rgba(194,65,12,0.2); position: relative; }
+.product-img span { font-size: 48px; }
+.fda-badge { position: absolute; bottom: -10px; right: -10px; background: #16a34a; color: white; font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 12px; border: 2px solid white; }
+
+.price-box { background: white; border-radius: 16px; padding: 14px 20px; display: inline-block; border: 2px solid #fbbf24; margin-bottom: 20px; min-width: 200px; box-shadow: 0 4px 16px rgba(194,65,12,0.1); }
+.price-old { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
+.price-offer { font-size: 12px; color: #16a34a; font-weight: 600; }
+.price-main { font-size: 36px; font-weight: 700; color: #dc2626; line-height: 1; }
+.price-note { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+.btn-green { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 280px; margin: 0 auto 10px; background: linear-gradient(135deg, #16a34a, #22c55e); color: white; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 50px; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(22,163,74,0.4); font-family: inherit; }
+.btn-outline { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 280px; margin: 0 auto; border: 2px solid #f97316; color: #ea580c; background: transparent; font-size: 13px; font-weight: 600; padding: 10px; border-radius: 50px; cursor: pointer; font-family: inherit; }
+
+.trust-bar { background: #16a34a; color: white; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 12px; font-weight: 600; }
+
+.section { padding: 24px 16px; }
+.section-bg-cream { background: linear-gradient(135deg, #fff7ed, #fef9f0); }
+.section-bg-white { background: white; }
+.section-bg-green { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+.section-bg-amber { background: #fffbeb; }
+.section-bg-dark { background: linear-gradient(135deg, #111827, #1c0a03); }
+
+.sec-title { font-size: 20px; font-weight: 700; text-align: center; color: #1f2937; margin-bottom: 6px; }
+.sec-line { width: 48px; height: 3px; background: linear-gradient(90deg, #f97316, #fbbf24); border-radius: 2px; margin: 0 auto 20px; }
+
+.pkg-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.pkg-card { border: 2px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); border-radius: 16px; padding: 14px 16px; cursor: pointer; transition: all 0.2s; position: relative; text-align: left; width: 100%; font-family: inherit; }
+.pkg-card.active { border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.pkg-card-inner { display: flex; align-items: center; justify-content: space-between; }
+.pkg-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.pkg-card.active .pkg-radio { border-color: #4ade80; background: #4ade80; }
+.pkg-dot { width: 8px; height: 8px; border-radius: 50%; background: white; display: none; }
+.pkg-card.active .pkg-dot { display: block; }
+.pkg-info { flex: 1; margin-left: 12px; }
+.pkg-label { font-weight: 700; font-size: 15px; color: white; }
+.pkg-card.active .pkg-label { color: #86efac; }
+.pkg-sub { font-size: 11px; color: #fbbf24; font-weight: 600; margin-top: 2px; }
+.pkg-save { font-size: 11px; color: #4ade80; font-weight: 600; margin-top: 2px; }
+.pkg-price { text-align: right; }
+.pkg-price-main { font-size: 20px; font-weight: 700; color: white; }
+.pkg-card.active .pkg-price-main { color: #86efac; }
+.pkg-price-old { font-size: 11px; color: #6b7280; text-decoration: line-through; }
+.pkg-price-per { font-size: 11px; color: #9ca3af; }
+.hot-tag { position: absolute; top: -10px; left: 12px; background: linear-gradient(90deg, #ef4444, #f97316); color: white; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+
+.del-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.del-btn { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; color: #9ca3af; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.del-btn.active { border-color: #fbbf24; background: rgba(251,191,36,0.12); color: #fcd34d; }
+.del-sub { font-size: 11px; font-weight: 400; margin-top: 3px; display: block; }
+
+.form-wrap { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 20px 48px rgba(0,0,0,0.3); }
+.form-label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+.form-input { width: 100%; border: 2px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-family: inherit; outline: none; background: #f9fafb; margin-bottom: 12px; transition: border-color 0.2s; }
+.form-input:focus { border-color: #f97316; background: white; }
+
+.summary { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+.sum-row { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; padding: 3px 0; }
+.sum-row.free { color: #16a34a; font-weight: 600; }
+.sum-divider { border: none; border-top: 1px solid #fed7aa; margin: 8px 0; }
+.sum-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; color: #dc2626; }
+
+.btn-submit { width: 100%; background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; font-size: 18px; font-weight: 700; padding: 14px; border-radius: 14px; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 16px rgba(220,38,38,0.4); }
+.cod-note { text-align: center; font-size: 11px; color: #9ca3af; margin-top: 8px; }
+
+.success-wrap { background: white; border-radius: 24px; padding: 32px 20px; text-align: center; box-shadow: 0 20px 48px rgba(0,0,0,0.3); }
+.success-icon { font-size: 56px; margin-bottom: 12px; }
+.success-title { font-size: 22px; font-weight: 700; color: #16a34a; margin-bottom: 8px; }
+.success-info { background: #f0fdf4; border-radius: 12px; padding: 14px; text-align: left; font-size: 13px; color: #374151; line-height: 1.8; margin: 12px 0; }
+
+.phone-bar { background: linear-gradient(90deg, #9a3412, #c2410c); padding: 14px 16px; text-align: center; color: white; font-weight: 700; font-size: 15px; }
+.footer { background: #030712; color: #6b7280; text-align: center; padding: 16px; font-size: 11px; }
+.footer strong { color: #d1d5db; }
+
+.review-card { background: white; border-radius: 16px; padding: 16px; border-top: 3px solid #fbbf24; margin-bottom: 12px; }
+.rev-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.rev-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: white; flex-shrink: 0; }
+.rev-name { font-weight: 600; font-size: 13px; color: #1f2937; }
+.rev-loc { font-size: 11px; color: #9ca3af; }
+.rev-stars { color: #f59e0b; font-size: 13px; margin-bottom: 6px; }
+.rev-text { font-size: 12px; color: #6b7280; line-height: 1.6; }
+
+.benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.ben-card { background: white; border-radius: 12px; padding: 14px; text-align: center; border-top: 3px solid #fbbf24; }
+.ben-icon { font-size: 28px; margin-bottom: 6px; }
+.ben-text { font-size: 12px; font-weight: 600; color: #374151; }
+.ben-list { background: white; border-radius: 16px; padding: 8px 16px; }
+.ben-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #fff7ed; font-size: 13px; color: #374151; line-height: 1.5; }
+.ben-item:last-child { border: none; }
+.check { width: 18px; height: 18px; border-radius: 50%; background: #16a34a; color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+.step-card { display: flex; align-items: center; gap: 12px; background: white; border-radius: 12px; padding: 12px 14px; border-left: 4px solid #16a34a; margin-bottom: 10px; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: #16a34a; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+.step-text { font-size: 13px; color: #374151; line-height: 1.5; }
+.guarantee-box { background: linear-gradient(135deg, #16a34a, #22c55e); color: white; border-radius: 16px; padding: 16px; text-align: center; }
+.gar-title { font-size: 16px; font-weight: 700; }
+.gar-sub { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+.pkg-sec-title { font-size: 20px; font-weight: 700; text-align: center; color: white; margin-bottom: 4px; }
+.pkg-sec-sub { text-align: center; color: #9ca3af; font-size: 12px; margin-bottom: 20px; }
+.pkg-sec-line { width: 48px; height: 3px; background: linear-gradient(90deg, #fbbf24, #f97316); border-radius: 2px; margin: 6px auto 20px; }
+</style>
+
+<div class="page">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="brand">✨ ARIH SHOP</div>
+    <button class="callbtn">📞 কল করুন</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">🇺🇸 আমেরিকা ও চায়নার ডাক্তার অনুমোদিত</div>
+    <h1>ত্বকের যত্নের<br>একমাত্র সমাধান</h1>
+    <p class="hero-sub">১০০% প্রাকৃতিক • পার্শ্বপ্রতিক্রিয়ামুক্ত</p>
+    <p class="hero-brand">Youbuy Whitening Cream</p>
+    <div class="product-img">
+      <span>🧴</span>
+      <div class="fda-badge">✅ FDA অনুমোদিত</div>
+    </div>
+    <div class="price-box">
+      <div class="price-old">নিয়মিত মূল্য: ৫৫০ টাকা</div>
+      <div class="price-offer">🎉 বিশেষ অফার মূল্য</div>
+      <div class="price-main">৳৩০০</div>
+      <div class="price-note">১ পিস — ৪৫% ছাড়!</div>
+    </div>
+    <button class="btn-green" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 এখনই অর্ডার করুন</button>
+    <button class="btn-outline" style="margin-top:8px">📞 কল করে অর্ডার দিন</button>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust-bar">
+    <span>✅ ১০০% অরিজিনাল</span>
+    <span>🚚 সারাদেশে ডেলিভারি</span>
+    <span>💯 মানি ব্যাক গ্যারান্টি</span>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="section section-bg-cream">
+    <div class="sec-title">⭐ মূল উপকারিতা</div>
+    <div class="sec-line"></div>
+    <div class="benefit-grid">
+      <div class="ben-card"><div class="ben-icon">🌟</div><div class="ben-text">৭ দিনে ত্বক ফর্সা</div></div>
+      <div class="ben-card"><div class="ben-icon">🧴</div><div class="ben-text">কালো দাগ দূর</div></div>
+      <div class="ben-card"><div class="ben-icon">✨</div><div class="ben-text">উজ্জ্বলতা বৃদ্ধি</div></div>
+      <div class="ben-card"><div class="ben-icon">🌿</div><div class="ben-text">প্রাকৃতিক উপাদান</div></div>
+    </div>
+    <div class="ben-list">
+      <div class="ben-item"><span class="check">✓</span>মাত্র ৭ দিনে ত্বক উজ্জ্বল ও ফর্সা হয়</div>
+      <div class="ben-item"><span class="check">✓</span>কালো দাগ, মেছতা ও রোদে পোড়া দাগ দূর করে</div>
+      <div class="ben-item"><span class="check">✓</span>ব্রণ ও ব্রণের দাগ সারায় ৩–৫ সপ্তাহে</div>
+      <div class="ben-item"><span class="check">✓</span>বলিরেখা কমায়, ত্বক তারুণ্যময় করে তোলে</div>
+      <div class="ben-item"><span class="check">✓</span>ত্বকের আর্দ্রতা ধরে রাখে, শুষ্কতা রোধ করে</div>
+      <div class="ben-item"><span class="check">✓</span>১০০% পার্শ্বপ্রতিক্রিয়ামুক্ত প্রাকৃতিক উপাদান</div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="section section-bg-green">
+    <div class="sec-title">💡 ব্যবহার বিধি</div>
+    <div class="sec-line" style="background:linear-gradient(90deg,#16a34a,#22c55e)"></div>
+    <div class="step-card"><span class="step-num">১</span><span class="step-text">প্রতিদিন রাতে ঘুমানোর আগে ভালো করে মুখ ধুয়ে শুকনো করে মুছুন।</span></div>
+    <div class="step-card"><span class="step-num">২</span><span class="step-text">পরিমাণমতো ক্রিম নিয়ে মুখে আলতো করে মেখে দিন — চোখ এড়িয়ে চলুন।</span></div>
+    <div class="step-card"><span class="step-num">৩</span><span class="step-text">সকালে উঠে ঠান্ডা পানিতে মুখ ধুয়ে ময়েশ্চারাইজার লাগান।</span></div>
+    <div class="guarantee-box"><div class="gar-title">🎯 মাত্র ৭ দিনে দাগ দূর করবে</div><div class="gar-sub">এবং ৩০০% ফর্সা করবে!!</div></div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section section-bg-amber">
+    <div class="sec-title">💬 কাস্টমারের রিভিউ</div>
+    <div class="sec-line"></div>
+    <div class="review-card">
+      <div class="rev-header"><div class="rev-avatar" style="background:linear-gradient(135deg,#f97316,#fbbf24)">র</div><div><div class="rev-name">রাহেলা বেগম</div><div class="rev-loc">📍 ঢাকা</div></div></div>
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">মাত্র ২ সপ্তাহেই মুখের কালো দাগ অনেক কমে গেছে! এত দ্রুত রেজাল্ট আশা করিনি।</div>
+    </div>
+    <div class="review-card">
+      <div class="rev-header"><div class="rev-avatar" style="background:linear-gradient(135deg,#16a34a,#22c55e)">ফ</div><div><div class="rev-name">ফারহানা আক্তার</div><div class="rev-loc">📍 চট্টগ্রাম</div></div></div>
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">অনেক ক্রিম ব্যবহার করেছি, কোনো কাজ হয়নি। এই ক্রিমে সত্যিই পার্থক্য বুঝতে পারছি।</div>
+    </div>
+    <button class="btn-green" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 এখনই অর্ডার করুন</button>
+  </div>
+
+  <!-- PHONE BAR -->
+  <div class="phone-bar">📞 অর্ডার করতে কল করুন: +8801614321599</div>
+
+  <!-- ORDER SECTION -->
+  <div class="section section-bg-dark" id="order">
+    <div class="pkg-sec-title">📦 প্যাকেজ বেছে নিন</div>
+    <div class="pkg-sec-line"></div>
+    <p class="pkg-sec-sub">৪ পিস কিনলে ১ পিস সম্পূর্ণ ফ্রি!</p>
+
+    <div class="pkg-grid" id="pkgGrid">
+      <button class="pkg-card" data-id="1" onclick="selectPkg(1)">
+        <div class="pkg-card-inner">
+          <div class="pkg-radio"><div class="pkg-dot"></div></div>
+          <div class="pkg-info"><div class="pkg-label">১ পিস</div><div class="pkg-price-per" style="color:#9ca3af;font-size:11px">পিস প্রতি ৳ ৩০০</div></div>
+          <div class="pkg-price"><div class="pkg-price-main">৳ ৩০০</div></div>
+        </div>
+      </button>
+      <button class="pkg-card" data-id="2" onclick="selectPkg(2)">
+        <div class="pkg-card-inner">
+          <div class="pkg-radio"><div class="pkg-dot"></div></div>
+          <div class="pkg-info"><div class="pkg-label">২ পিস</div><div class="pkg-price-per" style="color:#9ca3af;font-size:11px">পিস প্রতি ৳ ৩০০</div></div>
+          <div class="pkg-price"><div class="pkg-price-main">৳ ৬০০</div></div>
+        </div>
+      </button>
+      <button class="pkg-card" data-id="3" onclick="selectPkg(3)">
+        <div class="pkg-card-inner">
+          <div class="pkg-radio"><div class="pkg-dot"></div></div>
+          <div class="pkg-info"><div class="pkg-label">৩ পিস</div><div class="pkg-price-per" style="color:#9ca3af;font-size:11px">পিস প্রতি ৳ ৩০০</div></div>
+          <div class="pkg-price"><div class="pkg-price-main">৳ ৯০০</div></div>
+        </div>
+      </button>
+      <button class="pkg-card active" data-id="4" onclick="selectPkg(4)">
+        <div class="hot-tag">সেরা অফার 🔥</div>
+        <div class="pkg-card-inner">
+          <div class="pkg-radio"><div class="pkg-dot"></div></div>
+          <div class="pkg-info">
+            <div class="pkg-label">৪ পিস + ১ পিস ফ্রি!</div>
+            <div class="pkg-sub">🎁 মোট ৫ পিস পাবেন!</div>
+            <div class="pkg-save">সাশ্রয় ৳ ৫০০!</div>
+          </div>
+          <div class="pkg-price">
+            <div class="pkg-price-main">৳ ১০০০</div>
+            <div class="pkg-price-old">৳ ১৫০০</div>
+            <div class="pkg-price-per">পিস প্রতি ৳ ২০০</div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- DELIVERY -->
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px;margin-bottom:16px">
+      <p style="color:white;font-weight:700;font-size:13px;margin-bottom:10px">🚚 ডেলিভারি এলাকা বেছে নিন</p>
+      <div class="del-row">
+        <button class="del-btn" id="del1" onclick="selectDel(true)">ঢাকার ভেতরে<span class="del-sub">ডেলিভারি ৳ ৮০</span></button>
+        <button class="del-btn active" id="del2" onclick="selectDel(false)">ঢাকার বাইরে<span class="del-sub">ডেলিভারি ৳ ১৫০</span></button>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div id="formWrap">
+    <div class="form-wrap">
+      <div>
+        <label class="form-label">আপনার নাম <span style="color:#ef4444">*</span></label>
+        <input type="text" class="form-input" id="f-name" placeholder="পূর্ণ নাম লিখুন">
+      </div>
+      <div>
+        <label class="form-label">মোবাইল নম্বর <span style="color:#ef4444">*</span></label>
+        <input type="tel" class="form-input" id="f-phone" placeholder="01XXXXXXXXX">
+      </div>
+      <div>
+        <label class="form-label">পূর্ণ ঠিকানা <span style="color:#ef4444">*</span></label>
+        <input type="text" class="form-input" id="f-address" placeholder="গ্রাম/এলাকা, উপজেলা, জেলা">
+      </div>
+
+      <div class="summary">
+        <div style="font-weight:700;font-size:13px;color:#374151;margin-bottom:8px">📦 অর্ডার সারসংক্ষেপ</div>
+        <div class="sum-row"><span id="s-label">Youbuy Whitening Cream (৫ পিস)</span><span id="s-price">৳ ১০০০</span></div>
+        <div class="sum-row free" id="s-free"><span>🎁 ১ পিস ফ্রি!</span><span>৳ ০</span></div>
+        <div class="sum-row"><span id="s-del-label">ডেলিভারি (ঢাকার বাইরে)</span><span id="s-del-price">৳ ১৫০</span></div>
+        <hr class="sum-divider">
+        <div class="sum-total"><span>সর্বমোট</span><span id="s-total">৳ ১১৫০</span></div>
+      </div>
+
+      <button class="btn-submit" onclick="submitOrder()">✅ অর্ডার কনফার্ম করুন</button>
+      <div class="cod-note">ক্যাশ অন ডেলিভারি — পণ্য পেয়ে টাকা দিন</div>
+    </div>
+    </div>
+
+    <div id="successWrap" style="display:none">
+    <div class="success-wrap">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">অর্ডার সম্পন্ন!</div>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:12px">আমরা শীঘ্রই আপনার নম্বরে কল করে কনফার্ম করবো।</p>
+      <div class="success-info" id="success-info"></div>
+      <button onclick="resetForm()" style="font-size:12px;color:#9ca3af;background:none;border:none;cursor:pointer;text-decoration:underline;font-family:inherit">নতুন অর্ডার দিন</button>
+    </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>ARIH SHOP</strong><br>
+    📞 +8801614321599 | সারাদেশে ডেলিভারি<br>
+    © 2026 Arih Shop. All rights reserved.
+  </div>
+</div>
+
+<script>
+const PKGS = {
+  1: { label: "Youbuy Whitening Cream (১ পিস)", price: 300, totalPcs: 1, hasBonus: false },
+  2: { label: "Youbuy Whitening Cream (২ পিস)", price: 600, totalPcs: 2, hasBonus: false },
+  3: { label: "Youbuy Whitening Cream (৩ পিস)", price: 900, totalPcs: 3, hasBonus: false },
+  4: { label: "Youbuy Whitening Cream (৫ পিস)", price: 1000, totalPcs: 5, hasBonus: true },
+};
+
+let curPkg = 4, insideDhaka = false;
+
+function selectPkg(id) {
+  curPkg = id;
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.pkg-card[data-id="${id}"]`).classList.add('active');
+  updateSummary();
+}
+
+function selectDel(inside) {
+  insideDhaka = inside;
+  document.getElementById('del1').classList.toggle('active', inside);
+  document.getElementById('del2').classList.toggle('active', !inside);
+  updateSummary();
+}
+
+function updateSummary() {
+  const p = PKGS[curPkg];
+  const del = insideDhaka ? 80 : 150;
+  const total = p.price + del;
+  document.getElementById('s-label').textContent = p.label;
+  document.getElementById('s-price').textContent = '৳ ' + p.price.toLocaleString();
+  document.getElementById('s-free').style.display = p.hasBonus ? 'flex' : 'none';
+  document.getElementById('s-del-label').textContent = 'ডেলিভারি (' + (insideDhaka ? 'ঢাকার ভেতর' : 'ঢাকার বাইরে') + ')';
+  document.getElementById('s-del-price').textContent = '৳ ' + del;
+  document.getElementById('s-total').textContent = '৳ ' + total.toLocaleString();
+}
+
+function submitOrder() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  if (!name || !phone || !address) { alert('অনুগ্রহ করে সকল তথ্য পূরণ করুন।'); return; }
+  const p = PKGS[curPkg];
+  const del = insideDhaka ? 80 : 150;
+  document.getElementById('success-info').innerHTML =
+    `👤 <b>${name}</b><br>📱 <b>${phone}</b><br>📍 <b>${address}</b><br>📦 ${p.label}<br><span style="color:#dc2626;font-weight:700">💰 সর্বমোট: ৳ ${p.price + del}</span>`;
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('successWrap').style.display = 'block';
+}
+
+function resetForm() {
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-address').value = '';
+  document.getElementById('formWrap').style.display = 'block';
+  document.getElementById('successWrap').style.display = 'none';
+}
+
+updateSummary();
+</script>
