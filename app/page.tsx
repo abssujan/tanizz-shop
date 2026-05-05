@@ -540,6 +540,20 @@ export default function Home() {
   );
   const currentBalance = totalDeposits - totalExpenseBDT;
 
+  const monthlyAdTotals = useMemo(() => {
+    const totals: Record<string, number> = {};
+
+    transactions.forEach((tx) => {
+      const month = getMonthKey(tx.date);
+      totals[month] = (totals[month] || 0) + tx.amount;
+    });
+
+    return totals;
+  }, [transactions]);
+
+  const selectedMonthDollarTotal =
+    selectedMonth === "all" ? totalDollar : monthlyAdTotals[selectedMonth] ?? 0;
+
   const handleAddFinancial = (data: Omit<Financial, "id">) => {
     if (editingId) {
       setFinancials(
@@ -651,21 +665,35 @@ export default function Home() {
         </div>
 
         {/* Month Filter */}
-        <div className="mb-8">
-          <Label className="text-slate-500 font-semibold text-xs uppercase tracking-wider">
-            মাস নির্বাচন
-          </Label>
-          <select
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-            className="mt-2 w-full md:w-64 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm focus:ring-2 focus:ring-blue-100 outline-none"
-          >
-            {monthKeys.map((month) => (
-              <option key={month} value={month}>
-                {month === "all" ? "সব মাস" : formatMonthLabel(month)}
-              </option>
-            ))}
-          </select>
+        <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_250px] items-end">
+          <div>
+            <Label className="text-slate-500 font-semibold text-xs uppercase tracking-wider">
+              মাস নির্বাচন
+            </Label>
+            <select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              className="mt-2 w-full md:w-64 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm focus:ring-2 focus:ring-blue-100 outline-none"
+            >
+              {monthKeys.map((month) => (
+                <option key={month} value={month}>
+                  {month === "all" ? "সব মাস" : formatMonthLabel(month)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="rounded-[28px] bg-slate-900 p-5 text-white shadow-sm">
+            <p className="text-xs uppercase tracking-wider text-slate-400">
+              নির্বাচিত মাসের মোট অ্যাড ব্যয়
+            </p>
+            <p className="mt-3 text-3xl font-black">
+              ${selectedMonthDollarTotal.toLocaleString()}
+            </p>
+            <p className="mt-2 text-sm text-slate-400">
+              {selectedMonth === "all" ? "সমস্ত মাসের মোট" : formatMonthLabel(selectedMonth)}
+            </p>
+          </div>
         </div>
 
         {/* Charts Section */}
