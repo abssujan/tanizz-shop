@@ -282,7 +282,7 @@ const initialTransactions: Transaction[] = [
     pageName: "Tanizz Shop",
     amount: 12,
   },
-    {
+  {
     id: "32",
     date: "2026-05-03",
     productName: "Glow Herbal Cream",
@@ -296,7 +296,7 @@ const initialTransactions: Transaction[] = [
     pageName: "Tanizz Shop",
     amount: 12,
   },
-    {
+  {
     id: "34",
     date: "2026-05-04",
     productName: "Glow Herbal Cream",
@@ -310,12 +310,390 @@ const initialTransactions: Transaction[] = [
     pageName: "Tanizz Shop",
     amount: 12,
   },
-    {
+  {
     id: "36",
     date: "2026-05-05",
     productName: "Glow Herbal Cream",
     pageName: "Tanizz Shop",
     amount: 5,
+  },
+  {
+    id: "37",
+    date: "2026-05-06",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 12,
+  },
+  {
+    id: "38",
+    date: "2026-05-06",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "39",
+    date: "2026-05-07",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 12,
+  },
+  {
+    id: "40",
+    date: "2026-05-07",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "41",
+    date: "2026-05-08",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 12,
+  },
+  {
+    id: "42",
+    date: "2026-05-08",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "43",
+    date: "2026-05-08",
+    productName: "T-Shirt",
+    pageName: "Entasi",
+    amount: 10,
+  },
+  {
+    id: "44",
+    date: "2026-05-09",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 12,
+  },
+  {
+    id: "45",
+    date: "2026-05-09",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "46",
+    date: "2026-05-09",
+    productName: "T-Shirt",
+    pageName: "Entasi",
+    amount: 10,
+  },
+  {
+    id: "47",
+    date: "2026-05-10",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "48",
+    date: "2026-05-10",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 10,
+  },
+  {
+    id: "49",
+    date: "2026-05-10",
+    productName: "T-Shirt",
+    pageName: "Entasi",
+    amount: 10,
+  },
+  {
+    id: "50",
+    date: "2026-05-11",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "51",
+    date: "2026-05-11",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 10,
+  },
+  {
+    id: "52",
+    date: "2026-05-11",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "53",
+    date: "2026-05-12",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "54",
+    date: "2026-05-12",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 10,
+  },
+  {
+    id: "55",
+    date: "2026-05-12",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "56",
+    date: "2026-05-13",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "57",
+    date: "2026-05-13",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "58",
+    date: "2026-05-13",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "59",
+    date: "2026-05-13",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "60",
+    date: "2026-05-14",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "61",
+    date: "2026-05-14",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "62",
+    date: "2026-05-14",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "63",
+    date: "2026-05-14",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "64",
+    date: "2026-05-15",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "65",
+    date: "2026-05-15",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "66",
+    date: "2026-05-15",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "67",
+    date: "2026-05-15",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "68",
+    date: "2026-05-16",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "69",
+    date: "2026-05-16",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "70",
+    date: "2026-05-16",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "71",
+    date: "2026-05-16",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "72",
+    date: "2026-05-16",
+    productName: "Entasi website ad",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "73",
+    date: "2026-05-17",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "74",
+    date: "2026-05-17",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "75",
+    date: "2026-05-17",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "76",
+    date: "2026-05-17",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "77",
+    date: "2026-05-17",
+    productName: "Entasi website ad",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "78",
+    date: "2026-05-17",
+    productName: "Flat for sell ad",
+    pageName: "Unknown",
+    amount: 2,
+  },
+  {
+    id: "79",
+    date: "2026-05-18",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "80",
+    date: "2026-05-18",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "81",
+    date: "2026-05-18",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "82",
+    date: "2026-05-18",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "83",
+    date: "2026-05-18",
+    productName: "Entasi website ad",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "84",
+    date: "2026-05-18",
+    productName: "Flat for sell ad",
+    pageName: "Unknown",
+    amount: 2,
+  },
+  {
+    id: "85",
+    date: "2026-05-19",
+    productName: "Youbuy Whiting Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "86",
+    date: "2026-05-19",
+    productName: "Glow Herbal Cream",
+    pageName: "Tanizz Shop",
+    amount: 5,
+  },
+  {
+    id: "87",
+    date: "2026-05-19",
+    productName: "T-Shirt solid color",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "88",
+    date: "2026-05-19",
+    productName: "worldcup_jerrsy",
+    pageName: "Entasi",
+    amount: 2,
+  },
+  {
+    id: "89",
+    date: "2026-05-19",
+    productName: "Entasi website ad",
+    pageName: "Entasi",
+    amount: 5,
+  },
+  {
+    id: "90",
+    date: "2026-05-19",
+    productName: "Flat for sell ad",
+    pageName: "Unknown",
+    amount: 2,
   },
 ];
 
@@ -366,6 +744,30 @@ const initialFinancials: Financial[] = [
     deposit: 13000,
     expense: 13000,
     rateBdt: 130,
+    remark: "Buying $100",
+  },
+  {
+    id: "7",
+    date: "2026-05-07",
+    deposit: 13100,
+    expense: 13100,
+    rateBdt: 131,
+    remark: "Buying $100",
+  },
+  {
+    id: "8",
+    date: "2026-05-13",
+    deposit: 13100,
+    expense: 13100,
+    rateBdt: 131,
+    remark: "Buying $100",
+  },
+  {
+    id: "9",
+    date: "2026-05-18",
+    deposit: 13100,
+    expense: 13100,
+    rateBdt: 131,
     remark: "Buying $100",
   },
 ];
@@ -552,7 +954,9 @@ export default function Home() {
   }, [transactions]);
 
   const selectedMonthDollarTotal =
-    selectedMonth === "all" ? totalDollar : monthlyAdTotals[selectedMonth] ?? 0;
+    selectedMonth === "all"
+      ? totalDollar
+      : (monthlyAdTotals[selectedMonth] ?? 0);
 
   const handleAddFinancial = (data: Omit<Financial, "id">) => {
     if (editingId) {
@@ -691,7 +1095,9 @@ export default function Home() {
               ${selectedMonthDollarTotal.toLocaleString()}
             </p>
             <p className="mt-2 text-sm text-slate-400">
-              {selectedMonth === "all" ? "সমস্ত মাসের মোট" : formatMonthLabel(selectedMonth)}
+              {selectedMonth === "all"
+                ? "সমস্ত মাসের মোট"
+                : formatMonthLabel(selectedMonth)}
             </p>
           </div>
         </div>
